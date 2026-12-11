@@ -34,6 +34,11 @@ jobs:
         with:
           name: Simulador-Windows
           path: desktop/dist/*.exe
+      - name: Generate lightweight Studio patch
+        shell: pwsh
+        run: |
+          Copy-Item index.html dist/studio-patch.html
+          node -e "const f=require('fs'),h=b=>require('crypto').createHash('sha256').update(b).digest('hex'),b=f.readFileSync('index.html');f.writeFileSync('dist/studio-patch.json',JSON.stringify({tag:'v'+process.env.DESKTOP_VERSION,sha256:h(b),size:b.length,native:h(Buffer.concat(['main.cjs','preload.cjs'].map(n=>f.readFileSync(n))))}))"
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.DESKTOP_VERSION }}
@@ -44,4 +49,6 @@ jobs:
             desktop/dist/*.exe
             desktop/dist/*.blockmap
             desktop/dist/latest.yml
+            desktop/dist/studio-patch.html
+            desktop/dist/studio-patch.json
           fail_on_unmatched_files: true

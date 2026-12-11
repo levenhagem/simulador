@@ -1,6 +1,6 @@
 {
   "name": "simulador-studio",
-  "version": "0.1.0",
+  "version": "0.96.0",
   "main": "main.cjs",
   "scripts": {
     "start": "electron .",

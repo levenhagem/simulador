@@ -33,6 +33,7 @@
       "provider": "github",
       "owner": "levenhagem",
       "repo": "simulador"
-    }
+    },
+    "artifactName": "Simulador-Studio-Setup-${version}.${ext}"
   }
 }
